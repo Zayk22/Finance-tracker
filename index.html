@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>ZayFinance | Premium Money Tracker</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-wrapper">
+       
+        <header class="premium-header">
+            <div class="header-content">
+                <div class="brand-section">
+                    <div class="brand-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <div class="brand-text">
+                        <h1>ZayFinance <span class="gold-text">Pro</span></h1>
+                        <p class="brand-tagline">Track your income and expenses with ease</p>
+                    </div>
+                </div>
+                
+                <div class="feature-badges">
+                    <div class="badge">
+                        <i class="fas fa-bolt"></i>
+                        <span>Fast & responsive</span>
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-cloud"></i>
+                        <span>Works offline</span>
+                    </div>
+                    <div class="badge">
+                        <i class="fas fa-lock"></i>
+                        <span>Data stored locally</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+      
+        <main class="dashboard">
+           
+            <div class="balance-card">
+                <div class="balance-header">
+                    <span class="balance-label">Total Balance</span>
+                    <i class="fas fa-chart-line balance-icon"></i>
+                </div>
+                <div class="balance-amount-wrapper">
+                    <span class="currency-symbol">$</span>
+                    <span class="balance-amount" id="totalBalance">0.00</span>
+                </div>
+                <div class="balance-indicator" id="balanceIndicator">
+                    <i class="fas fa-arrow-up"></i>
+                    <span>Positive balance</span>
+                </div>
+            </div>
+
+            
+            <div class="stats-grid">
+                <div class="stat-card income-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Total Income</span>
+                        <i class="fas fa-arrow-down stat-icon income-icon"></i>
+                    </div>
+                    <span class="stat-value" id="totalIncome">$0.00</span>
+                    <div class="stat-trend positive">
+                        <i class="fas fa-arrow-up"></i>
+                        <span>+12.5%</span>
+                    </div>
+                </div>
+                
+                <div class="stat-card expense-card">
+                    <div class="stat-header">
+                        <span class="stat-title">Total Expenses</span>
+                        <i class="fas fa-arrow-up stat-icon expense-icon"></i>
+                    </div>
+                    <span class="stat-value" id="totalExpenses">$0.00</span>
+                    <div class="stat-trend negative">
+                        <i class="fas fa-arrow-down"></i>
+                        <span>-8.3%</span>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="chart-container">
+                <h3 class="section-title">
+                    <i class="fas fa-chart-pie gold-icon"></i>
+                    Income vs Expenses
+                </h3>
+                <div class="chart-wrapper">
+                    <div class="chart-bar-container">
+                        <div class="chart-bar-label">
+                            <span>Income</span>
+                            <span class="chart-value" id="incomeChartValue">$0</span>
+                        </div>
+                        <div class="chart-bar-bg">
+                            <div class="chart-bar-fill income-fill" id="incomeBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="chart-bar-container">
+                        <div class="chart-bar-label">
+                            <span>Expenses</span>
+                            <span class="chart-value" id="expenseChartValue">$0</span>
+                        </div>
+                        <div class="chart-bar-bg">
+                            <div class="chart-bar-fill expense-fill" id="expenseBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="form-card">
+                <h3 class="section-title">
+                    <i class="fas fa-plus-circle gold-icon"></i>
+                    Add New Transaction
+                </h3>
+                
+                <form id="transactionForm" class="premium-form">
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="description">
+                                <i class="fas fa-pencil-alt"></i>
+                                Description
+                            </label>
+                            <input type="text" id="description" placeholder="e.g., Salary, Groceries" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label for="category">
+                                <i class="fas fa-tag"></i>
+                                Category
+                            </label>
+                            <select id="category" required>
+                                <option value="" disabled selected>Select category</option>
+                                <optgroup label="💰 Income">
+                                    <option value="Salary">Salary</option>
+                                    <option value="Freelance">Freelance</option>
+                                    <option value="Investment">Investment</option>
+                                    <option value="Business">Business</option>
+                                    <option value="Other Income">Other Income</option>
+                                </optgroup>
+                                <optgroup label="📦 Expenses">
+                                    <option value="Food & Dining">Food & Dining</option>
+                                    <option value="Shopping">Shopping</option>
+                                    <option value="Transport">Transport</option>
+                                    <option value="Entertainment">Entertainment</option>
+                                    <option value="Bills & Utilities">Bills & Utilities</option>
+                                    <option value="Healthcare">Healthcare</option>
+                                    <option value="Education">Education</option>
+                                    <option value="Other Expense">Other Expense</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label for="amount">
+                                <i class="fas fa-dollar-sign"></i>
+                                Amount
+                            </label>
+                            <input type="number" id="amount" placeholder="0.00" min="0.01" step="0.01" required>
+                        </div>
+                        
+                        <div class="input-group">
+                            <label>
+                                <i class="fas fa-exchange-alt"></i>
+                                Transaction Type
+                            </label>
+                            <div class="type-selector">
+                                <label class="type-option income-option">
+                                    <input type="radio" name="type" value="income" checked>
+                                    <span class="type-text">
+                                        <i class="fas fa-arrow-down"></i>
+                                        Income
+                                    </span>
+                                </label>
+                                <label class="type-option expense-option">
+                                    <input type="radio" name="type" value="expense">
+                                    <span class="type-text">
+                                        <i class="fas fa-arrow-up"></i>
+                                        Expense
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn">
+                        <i class="fas fa-plus"></i>
+                        Add Transaction
+                        <span class="btn-glow"></span>
+                    </button>
+                </form>
+            </div>
+
+            
+            <div class="transactions-card">
+                <div class="transactions-header">
+                    <h3 class="section-title">
+                        <i class="fas fa-history gold-icon"></i>
+                        Transaction History
+                    </h3>
+                    
+                    <div class="filter-wrapper">
+                        <button class="filter-btn active" data-filter="all">
+                            <i class="fas fa-globe"></i>
+                            All
+                        </button>
+                        <button class="filter-btn" data-filter="income">
+                            <i class="fas fa-arrow-down"></i>
+                            Income
+                        </button>
+                        <button class="filter-btn" data-filter="expense">
+                            <i class="fas fa-arrow-up"></i>
+                            Expense
+                        </button>
+                    </div>
+                </div>
+
+                
+                <div class="category-summary" id="categorySummary">
+                  
+                </div>
+
+                
+                <div class="transactions-list" id="transactionsList">
+                   
+                </div>
+            </div>
+        </main>
+
+        
+        <footer class="app-footer">
+            <p>Made with <i class="fas fa-heart gold-text"></i> for portfolio | ZayFinance v2.0</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
